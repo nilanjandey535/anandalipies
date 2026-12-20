@@ -15,7 +15,7 @@ const quickLinks = [
 const socialLinks = [
   {
     label: 'Facebook',
-    href: '#',
+    href: 'https://www.facebook.com/share/14uWM9wwjAe/',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -47,10 +47,10 @@ const socialLinks = [
 
 /* ---- Contact details — replace these values with the real phone/email ---- */
 const contact = {
-  phoneDisplay: '+91 00000 00000',
-  phoneHref: 'tel:+910000000000',
-  whatsappHref: 'https://wa.me/910000000000',
-  email: 'hello@anandalipies.com',
+  phoneDisplay: '+91 95936 74922',
+  phoneHref: 'tel:+919593674922',
+  whatsappHref: 'https://wa.me/919593674922',
+  email: 'anandalipies2001@gmail.com',
 }
 
 const contactLinks = [
