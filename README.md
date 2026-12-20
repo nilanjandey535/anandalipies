@@ -170,21 +170,3 @@ All endpoints are mounted under `/api` (plus a `/health` check):
 | `/api/reviews` | Reader reviews |
 | `/api/otp` | One-time codes (email verification / password reset) |
 | `/api/admin` | Admin authentication and content management (protected) |
-
----
-
-## Security Notes
-
-- **Secrets are never committed.** `.env` and all `.env.*` files are ignored by `.gitignore`;
-  commit only placeholders, never real credentials or connection strings.
-- Admin sessions are stored server-side and delivered in an **HttpOnly** cookie.
-- The API applies `helmet`, CORS allow-listing, rate limiting and `zod` request validation.
-
----
-
-## Author
-
-**Ananda Manna** — Bengali author and poet, creator of *Ananda Lipies*.
-
-> This repository contains the application code only. No production secrets or private data are
-> included.
