@@ -55,7 +55,7 @@ export default function Hero() {
 
           {/* Bengali main heading — animation 1 (0ms delay) */}
           <h1 className="hero__heading">
-            আমি কেবল পৃষ্ঠায় শব্দই লিখি না; বরং অনুভূতির গভীর ভাষার মাধ্যমে আমার আত্মার অবর্ণনীয় জটিলতাগুলোকে অমর করে তুলি।
+            কলমে আঁকি না শুধু শব্দ, আঁকি অনুভূতি রঙে ভেজা কিছু গল্প...
           </h1>
 
           {/* English subtitle — animation 2 (200ms delay) */}
