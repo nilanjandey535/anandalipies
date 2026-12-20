@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { getActiveReaderTheme } from '../../hooks/useReaderTheme'
 import { captureOrigin, restoreOrigin } from '../../hooks/useReturnFocus'
+import { openRelatedItem, useRelatedSuggestions } from '../../hooks/useRelatedSuggestions'
 import StoryCover from './StoryCover'
 import {
   calculateWordCount,
@@ -148,7 +149,7 @@ function ChapterSelection({ story, onSelectChapter }) {
 }
 
 function RelatedStories({ story, allStories, onSelectStory }) {
-  const related = getRelatedStories(story, allStories, 5)
+  const related = useRelatedSuggestions(getRelatedStories(story, allStories, 5), story.id, 5)
   if (related.length === 0) return null
 
   return (
@@ -162,7 +163,7 @@ function RelatedStories({ story, allStories, onSelectStory }) {
             type="button"
             className="story-details__related-card"
             key={item.id}
-            onClick={() => onSelectStory(item)}
+            onClick={() => openRelatedItem(item, story.type ?? 'story', onSelectStory)}
             aria-label={`Explore story: ${item.title}`}
           >
             <StoryCover story={item} className="story-details__related-cover" />

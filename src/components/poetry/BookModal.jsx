@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { getActiveReaderTheme } from '../../hooks/useReaderTheme'
 import { captureOrigin, restoreOrigin } from '../../hooks/useReturnFocus'
+import { openRelatedItem, useRelatedSuggestions } from '../../hooks/useRelatedSuggestions'
 import StoryCover from '../stories/StoryCover'
 import RichBlocks, { RichLines } from '../content/RichContent'
 import { getRelatedPoems } from './poetryData'
@@ -82,7 +83,7 @@ function Rating({ value, count }) {
 }
 
 function RelatedPoems({ poem, books, onSelectBook }) {
-  const related = getRelatedPoems(poem, books, 5)
+  const related = useRelatedSuggestions(getRelatedPoems(poem, books, 5), poem.id, 5)
   if (related.length === 0) return null
 
   return (
@@ -96,7 +97,7 @@ function RelatedPoems({ poem, books, onSelectBook }) {
             type="button"
             className="book-details__related-card"
             key={item.id}
-            onClick={() => onSelectBook(item)}
+            onClick={() => openRelatedItem(item, poem.type ?? 'poem', onSelectBook)}
             aria-label={`Explore poem: ${item.title}`}
           >
             <StoryCover story={item} className="book-details__related-cover" />

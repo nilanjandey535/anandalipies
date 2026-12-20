@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { getActiveReaderTheme } from '../../hooks/useReaderTheme'
 import { captureOrigin, restoreOrigin } from '../../hooks/useReturnFocus'
+import { openRelatedItem, useRelatedSuggestions } from '../../hooks/useRelatedSuggestions'
 import NovelCover from './NovelCover'
 import { getRelatedNovels } from './novelsData'
 import ReviewsSection from '../ReviewsSection'
@@ -130,7 +131,7 @@ function ChapterSelection({ novel, onSelectChapter }) {
 }
 
 function RelatedNovels({ novel, novels, onSelectNovel }) {
-  const related = getRelatedNovels(novel, 5, novels)
+  const related = useRelatedSuggestions(getRelatedNovels(novel, 5, novels), novel.id, 5)
   if (related.length === 0) return null
 
   return (
@@ -144,7 +145,7 @@ function RelatedNovels({ novel, novels, onSelectNovel }) {
             type="button"
             className="novel-details__related-card"
             key={item.id}
-            onClick={() => onSelectNovel(item)}
+            onClick={() => openRelatedItem(item, novel.type ?? 'novel', onSelectNovel)}
             aria-label={`Explore novel: ${item.title}`}
           >
             <NovelCover novel={item} className="novel-details__related-cover" />

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { getActiveReaderTheme } from '../../hooks/useReaderTheme'
 import { captureOrigin, restoreOrigin } from '../../hooks/useReturnFocus'
+import { openRelatedItem, useRelatedSuggestions } from '../../hooks/useRelatedSuggestions'
 import ArticleCover from './ArticleCover'
 import { getRelatedArticles } from './articlesData'
 import ReviewsSection from '../ReviewsSection'
@@ -130,7 +131,7 @@ function SectionSelection({ article, onSelectSection }) {
 }
 
 function RelatedArticles({ article, articles, onSelectArticle }) {
-  const related = getRelatedArticles(article, 5, articles)
+  const related = useRelatedSuggestions(getRelatedArticles(article, 5, articles), article.id, 5)
   if (related.length === 0) return null
 
   return (
@@ -144,7 +145,7 @@ function RelatedArticles({ article, articles, onSelectArticle }) {
             type="button"
             className="article-details__related-card"
             key={item.id}
-            onClick={() => onSelectArticle(item)}
+            onClick={() => openRelatedItem(item, article.type ?? 'article', onSelectArticle)}
             aria-label={`Read article: ${item.title}`}
           >
             <ArticleCover article={item} className="article-details__related-cover" />
