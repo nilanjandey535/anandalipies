@@ -1,0 +1,42 @@
+/* ---- Opening overlay (shown only when a pop-up takes a while to load) ---- */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-dark);
+  animation: opening-overlay-in 0.18s ease both;
+}
+
+@keyframes opening-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.opening-overlay__card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: var(--radius-card);
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.opening-overlay__spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--gold-primary);
+  border-radius: 50%;
+  animation: opening-overlay-spin 0.7s linear infinite;
+}
+
+@keyframes opening-overlay-spin {
+  to { transform: rotate(360deg); }
+}

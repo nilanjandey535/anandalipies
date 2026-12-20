@@ -1,0 +1,85 @@
+/* =========================================================
+   Shared Article Cover — realistic book (front = admin image)
+   ========================================================= */
+
+.article-cover {
+  --ac-spine: 9px;
+  --ac-pages: 11px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a1410;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 22px rgba(0, 0, 0, 0.22);
+}
+
+.article-cover__image {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: var(--ac-pages);
+  width: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.article-cover__spine {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--ac-spine);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.34) 42%,
+    rgba(0, 0, 0, 0.12) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.article-cover__pages {
+  position: absolute;
+  z-index: 2;
+  top: 1px;
+  bottom: 1px;
+  right: 0;
+  width: var(--ac-pages);
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.05) 35%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, #f3ead7 0%, #efe6d2 50%, #e9dfc8 100%);
+  border-left: 1px solid rgba(0, 0, 0, 0.18);
+  box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.article-cover__gloss {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+}
+
+@media (max-width: 640px) {
+  .article-cover {
+    --ac-spine: 7px;
+    --ac-pages: 9px;
+  }
+}

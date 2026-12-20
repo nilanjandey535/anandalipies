@@ -1,0 +1,461 @@
+/* =========================================================
+   ANANDA LIPIES — Global Design System
+   Minimal Warm Ivory Editorial Theme
+   ========================================================= */
+
+/* ---- Google Fonts are loaded in index.html ---- */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  /* Colour Palette */
+  --bg-page:        #F8F3E9;
+  --bg-section:     #FFFCF6;
+  --gold-primary:   #B88732;
+  --gold-secondary: #D6AF65;
+  --gold-light:     rgba(184, 135, 50, 0.12);
+  --gold-glow:      rgba(184, 135, 50, 0.08);
+  --text-heading:   #30251F;
+  --text-body:      #62584F;
+  --text-muted:     #918579;
+  --border:         #E8DFD1;
+  --border-strong:  #D4C8B4;
+  --footer-bg:      #211F1D;
+  --footer-text:    #C8BEB5;
+  --white:          #FFFFFF;
+  --overlay-dark:   rgba(30, 20, 15, 0.52);
+
+  /* Theme-dependent surfaces (header, drawer, cards) */
+  --header-bg:          #FFFCF6;
+  --header-bg-scrolled: rgba(255, 252, 246, 0.88);
+  --drawer-bg:          #FFFCF6;
+  --surface-card:       #FFFFFF;
+
+  /* Typography */
+  --font-heading-en: 'Playfair Display', 'Georgia', serif;
+  --font-heading-bn: 'Noto Serif Bengali', 'Georgia', serif;
+  --font-body-en:    'Lora', 'Georgia', serif;
+  --font-body-bn:    'Noto Serif Bengali', 'Georgia', serif;
+  --font-ui:         'Inter', system-ui, sans-serif;
+
+  /* Spacing */
+  --max-width:       1240px;
+  --padding-desktop: 40px;
+  --padding-tablet:  28px;
+  --padding-mobile:  18px;
+  --section-gap:     80px;
+  --header-height:   76px;
+
+  /* Radii */
+  --radius-card:     8px;
+  --radius-btn:      6px;
+
+  /* Transitions */
+  --transition:      250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Shadows */
+  --shadow-soft:  0 2px 12px rgba(48, 37, 31, 0.07), 0 1px 3px rgba(48, 37, 31, 0.05);
+  --shadow-hover: 0 8px 32px rgba(48, 37, 31, 0.13), 0 2px 8px rgba(48, 37, 31, 0.08);
+
+  /* Base typography */
+  font-family: var(--font-body-bn);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-body);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Reset & Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-ui);
+}
+
+/* ---- Container ---- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--padding-desktop);
+}
+
+/* ---- Typography Utilities ---- */
+.heading-en {
+  font-family: var(--font-heading-en);
+  color: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.heading-bn {
+  font-family: var(--font-heading-bn);
+  color: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.body-en {
+  font-family: var(--font-body-en);
+  color: var(--text-body);
+  line-height: 1.75;
+}
+
+.body-bn {
+  font-family: var(--font-body-bn);
+  color: var(--text-body);
+  line-height: 1.8;
+}
+
+.ui-text {
+  font-family: var(--font-ui);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-gold {
+  color: var(--gold-primary);
+}
+
+/* ---- Gold Ornament Divider ---- */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-primary);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: var(--font-ui);
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-secondary), transparent);
+}
+
+/* ---- Section Label ---- */
+.section-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+/* ---- Visually Hidden (Screen-Reader Only) ---- */
+/* Used for headings/labels that must exist for SEO & a11y
+   but are visually replaced by decorative elements. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Category Pill ---- */
+.category-pill {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-secondary);
+  border-radius: 2px;
+  padding: 3px 10px;
+  background: var(--gold-glow);
+}
+
+/* ---- Buttons ---- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--gold-primary);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--gold-primary);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #9d7228;
+  border-color: #9d7228;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(184, 135, 50, 0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 28px;
+  background: transparent;
+  color: var(--text-heading);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-strong);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--gold-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background: none;
+  border: none;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  gap: 10px;
+  color: #9d7228;
+}
+
+/* ---- Thin Gold Rule ---- */
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-secondary) 30%, var(--gold-secondary) 70%, transparent);
+}
+
+/* ---- Responsive breakpoints ---- */
+@media (max-width: 1024px) {
+  .container {
+    padding-inline: var(--padding-tablet);
+  }
+  :root {
+    --section-gap: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--padding-mobile);
+  }
+  :root {
+    --section-gap: 48px;
+    font-size: 16px; /* slightly smaller base on mobile */
+  }
+}
+
+/* Very narrow phones (≤390px) — Galaxy S, iPhone SE, etc. */
+@media (max-width: 390px) {
+  :root {
+    --section-gap: 44px;
+    --padding-mobile: 16px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION — respect OS accessibility preference.
+   Zeroes all CSS animation/transition durations so nothing
+   moves. Motion for React components read useReducedMotion()
+   and skip translate/scale variants independently.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   READER (public site) — DARK THEME
+   The header toggle applies this to <html> via
+   [data-reader-theme='dark']. Light values stay on :root
+   above; the tokens below override them, so every component
+   that paints with the design tokens flips automatically.
+   A few components still carry hard-coded light colours —
+   those are corrected in the override rules that follow.
+   ========================================================= */
+[data-reader-theme='dark'] {
+  --bg-page:        #14110C;
+  --bg-section:     #1C1813;
+  --gold-primary:   #DCB46A;
+  --gold-secondary: #B88732;
+  --gold-light:     rgba(220, 180, 106, 0.14);
+  --gold-glow:      rgba(220, 180, 106, 0.10);
+  --text-heading:   #F3EADB;
+  --text-body:      #CBBFB0;
+  --text-muted:     #998B75;
+  --border:         #2E261C;
+  --border-strong:  #45392A;
+  --footer-bg:      #0F0D0A;
+  --footer-text:    #C8BEB5;
+  --overlay-dark:   rgba(0, 0, 0, 0.62);
+
+  --header-bg:          #1C1813;
+  --header-bg-scrolled: rgba(28, 24, 19, 0.88);
+  --drawer-bg:          #1C1813;
+  --surface-card:       #221D17;
+
+  --shadow-soft:  0 2px 12px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Surfaces that were hard-coded to white ---- */
+[data-reader-theme='dark'] .pub-detail__cover,
+[data-reader-theme='dark'] .reviews__textarea,
+[data-reader-theme='dark'] .pub-toc__sort {
+  background: var(--surface-card);
+}
+
+/* ---- Featured card Bengali subtitles ---- */
+[data-reader-theme='dark'] .featured-article-card__title-bn,
+[data-reader-theme='dark'] .featured-novel-card__title-bn {
+  color: var(--text-muted);
+}
+
+/* ---- About the author — placeholder portrait ---- */
+[data-reader-theme='dark'] .about__photo-placeholder {
+  background: linear-gradient(135deg, #3A2F1F 0%, #2C2419 50%, #241E15 100%);
+}
+
+/* ---- Explore categories (home) — muted beige tiles ---- */
+[data-reader-theme='dark'] .cat-block--poetry   { background: #201A13; }
+[data-reader-theme='dark'] .cat-block--stories  { background: #241D15; }
+[data-reader-theme='dark'] .cat-block--novels   { background: #1D1811; }
+[data-reader-theme='dark'] .cat-block--articles { background: #221B14; }
+[data-reader-theme='dark'] .cat-block--poetry:hover   { background: #2A2217; }
+[data-reader-theme='dark'] .cat-block--stories:hover  { background: #2E251A; }
+[data-reader-theme='dark'] .cat-block--novels:hover   { background: #271F16; }
+[data-reader-theme='dark'] .cat-block--articles:hover { background: #2C231A; }
+[data-reader-theme='dark'] .cat-block:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Articles / Novels / Stories hero — dark stage, matching the poetry hero ---- */
+[data-reader-theme='dark'] .articles-hero,
+[data-reader-theme='dark'] .novels-hero,
+[data-reader-theme='dark'] .stories-hero {
+  background: var(--bg-page);
+  border-bottom-color: rgba(220, 180, 106, 0.22);
+}
+[data-reader-theme='dark'] .articles-hero::before,
+[data-reader-theme='dark'] .novels-hero::before {
+  opacity: 0.16;
+}
+/* Stories hero paints a photo behind a hard-coded light beige wash —
+   darken both so it reads like the poetry stage at night. */
+[data-reader-theme='dark'] .stories-hero__bg-img {
+  opacity: 0.1;
+  filter: saturate(0.7) brightness(0.6);
+}
+[data-reader-theme='dark'] .stories-hero__bg-overlay {
+  background:
+    linear-gradient(
+      to right,
+      var(--bg-page) 0%,
+      rgba(20, 17, 12, 0.9) 42%,
+      rgba(20, 17, 12, 0.72) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--bg-page) 0%,
+      rgba(20, 17, 12, 0) 24%,
+      rgba(20, 17, 12, 0) 74%,
+      var(--bg-page) 100%
+    );
+}
+[data-reader-theme='dark'] .articles-hero__title-bn,
+[data-reader-theme='dark'] .novels-hero__title-bn {
+  color: var(--gold-secondary);
+}
+[data-reader-theme='dark'] .articles-hero__intro--en,
+[data-reader-theme='dark'] .novels-hero__intro--en {
+  color: var(--text-body);
+}
+[data-reader-theme='dark'] .articles-hero__intro--bn,
+[data-reader-theme='dark'] .novels-hero__intro--bn {
+  color: var(--text-muted);
+}
+[data-reader-theme='dark'] .articles-hero__eyebrow,
+[data-reader-theme='dark'] .novels-hero__eyebrow {
+  color: var(--gold-primary);
+}
+
+/* ---- Error / alert text — brighter red on dark ---- */
+[data-reader-theme='dark'] .search-page__error,
+[data-reader-theme='dark'] .search-overlay__error,
+[data-reader-theme='dark'] .reviews__error,
+[data-reader-theme='dark'] .reviews__status--error {
+  color: #E68A7E;
+}

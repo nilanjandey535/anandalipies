@@ -1,0 +1,480 @@
+/* =========================================================
+   About the Author — dedicated page
+   Full-bleed artwork hero (no copy over it) → centred
+   masthead → bilingual letter with a language switch.
+   ========================================================= */
+
+.about-page {
+  background: var(--bg-page);
+}
+
+/* =========================================================
+   HERO — the artwork alone
+   ========================================================= */
+.about-page__hero {
+  position: relative;
+  width: 100%;
+  /* Keep the artwork clear of the fixed header so the top of the
+     portrait is never hidden behind it. */
+  padding-top: var(--header-height);
+  background: var(--bg-page);
+  overflow: hidden;
+}
+
+.about-page__hero-img {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: auto;
+  /* Show the artwork at its own aspect ratio (nothing cropped). */
+  aspect-ratio: 1367 / 736;
+  /* Shorter desktop banner — sized so the name + face stay in frame. */
+  max-height: 380px;
+  object-fit: cover;
+  /* On very wide screens trim the bottom, never the face or the title. */
+  object-position: top center;
+  animation: about-hero-zoom 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  will-change: transform;
+}
+
+@keyframes about-hero-zoom {
+  from { transform: scale(1.03); }
+  to   { transform: scale(1); }
+}
+
+/* Gentle fade so the artwork melts into the page below */
+.about-page__hero-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Kept short on desktop — the mobile height is set in the media query. */
+  height: 64px;
+  background: linear-gradient(to bottom, transparent, var(--bg-page));
+  pointer-events: none;
+}
+
+/* =========================================================
+   BODY
+   ========================================================= */
+.about-page__body {
+  position: relative;
+  padding: 20px 0 calc(var(--section-gap) + 16px);
+  background: var(--bg-page);
+  overflow: hidden;
+}
+
+/* Soft gold pools behind the masthead for depth */
+.about-page__body::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: min(720px, 92vw);
+  height: min(520px, 70vw);
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--gold-glow), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-page__body .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   MASTHEAD — centred identity block
+   ========================================================= */
+.about-page__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ---- Eyebrow with hairline rules ---- */
+.about-page__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.about-page__eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-secondary));
+}
+
+.about-page__eyebrow-line:last-of-type {
+  background: linear-gradient(to left, transparent, var(--gold-secondary));
+}
+
+.about-page__eyebrow-text {
+  white-space: nowrap;
+}
+
+/* ---- Rounded-square portrait ---- */
+.about-page__avatar {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin-bottom: 26px;
+  border-radius: 24px;
+  padding: 4px;
+  background: var(--bg-section);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-page__avatar::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 20px;
+  border: 1px solid rgba(184, 135, 50, 0.28);
+  pointer-events: none;
+}
+
+.about-page__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+/* ---- Names ---- */
+.about-page__name {
+  margin: 0;
+  font-family: var(--font-heading-en);
+  font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  color: var(--text-heading);
+}
+
+.about-page__name-bn {
+  margin: 8px 0 0;
+  font-family: var(--font-heading-bn);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 500;
+  color: var(--gold-primary);
+  line-height: 1.4;
+}
+
+.about-page__role {
+  margin: 18px 0 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-page__role-bn {
+  margin: 6px 0 0;
+  font-family: var(--font-body-bn);
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---- Divider closing the masthead ---- */
+.about-page__rule {
+  width: 64px;
+  height: 2px;
+  margin-top: 28px;
+  border-radius: 2px;
+  background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+}
+
+/* =========================================================
+   LANGUAGE SWITCH
+   ========================================================= */
+.about-page__toggle-row {
+  display: flex;
+  justify-content: center;
+  margin: 36px 0 44px;
+}
+
+.about-page__toggle {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-section);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-page__toggle-btn {
+  padding: 9px 26px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: transparent;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.about-page__toggle-btn:hover {
+  color: var(--gold-primary);
+}
+
+.about-page__toggle-btn.is-active {
+  background: var(--gold-primary);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(184, 135, 50, 0.32);
+}
+
+/* =========================================================
+   READING COLUMN
+   ========================================================= */
+.about-page__reading {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about-page__prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4em;
+}
+
+.about-page__para {
+  margin: 0;
+  color: var(--text-body);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.about-page__para--en {
+  font-family: var(--font-body-en);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+
+.about-page__para--bn {
+  font-family: var(--font-body-bn);
+  font-size: 1.125rem;
+  line-height: 2.05;
+}
+
+/* ---- Closing message, framed like a letter excerpt ---- */
+.about-page__closing {
+  position: relative;
+  margin: 2.6em 0 0;
+  padding: 42px 40px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-section);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.about-page__closing::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(184, 135, 50, 0.16);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.about-page__closing-mark {
+  position: absolute;
+  top: -18px;
+  left: 22px;
+  font-family: var(--font-heading-en);
+  font-size: 108px;
+  line-height: 1;
+  color: var(--gold-light);
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-page__closing-text {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--text-heading);
+}
+
+.about-page__closing-text--en {
+  font-family: var(--font-body-en);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.about-page__closing-text--bn {
+  font-family: var(--font-heading-bn);
+  font-size: 1.15rem;
+  line-height: 1.95;
+  font-style: normal;
+}
+
+/* =========================================================
+   SIGNATURE
+   ========================================================= */
+.about-page__signature {
+  margin-top: 46px;
+  text-align: center;
+}
+
+.about-page__signoff {
+  margin: 0;
+  font-family: var(--font-body-en);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.about-page__sign-name {
+  margin: 10px 0 0;
+  font-family: var(--font-heading-en);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-heading);
+}
+
+.about-page__sign-role {
+  margin: 6px 0 0;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+/* =========================================================
+   TAGLINE
+   ========================================================= */
+.about-page__tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 56px;
+}
+
+.about-page__tagline-line {
+  width: clamp(36px, 10vw, 88px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-secondary));
+}
+
+.about-page__tagline-line:last-of-type {
+  background: linear-gradient(to left, transparent, var(--gold-secondary));
+}
+
+.about-page__tagline-text {
+  text-align: center;
+  color: var(--gold-primary);
+}
+
+.about-page__tagline-text--en {
+  font-family: var(--font-heading-en);
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+}
+
+.about-page__tagline-text--bn {
+  font-family: var(--font-heading-bn);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 640px) {
+  .about-page__hero-img {
+    max-height: 220px;
+  }
+
+  .about-page__hero-fade {
+    height: 76px;
+  }
+
+  .about-page__identity {
+    max-width: 100%;
+  }
+
+  .about-page__eyebrow-text {
+    white-space: normal;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .about-page__avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 20px;
+  }
+
+  .about-page__avatar::after {
+    border-radius: 16px;
+  }
+
+  .about-page__avatar img {
+    border-radius: 16px;
+  }
+
+  .about-page__name {
+    letter-spacing: 0.08em;
+  }
+
+  .about-page__reading {
+    max-width: 100%;
+  }
+
+  .about-page__para {
+    text-align: left; /* justified text rivers too much on narrow screens */
+    hyphens: manual;
+  }
+
+  .about-page__closing {
+    padding: 34px 22px 30px;
+  }
+
+  .about-page__closing-text {
+    text-align: left;
+  }
+
+  .about-page__toggle-btn {
+    padding: 8px 20px;
+  }
+
+  .about-page__tagline {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .about-page__toggle-btn {
+    padding: 8px 16px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .about-page__hero-img {
+    animation: none;
+  }
+}

@@ -1,0 +1,400 @@
+/* =========================================================
+   Reader Reviews — anonymous review & reply section
+   ========================================================= */
+
+.reviews {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.reviews__heading {
+  margin: 0;
+  font-family: var(--font-heading-en);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.reviews__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* ----------------------------- stars ----------------------------- */
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.review-stars__star {
+  position: relative;
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  font-size: 18px;
+}
+
+.review-stars--display .review-stars__star { font-size: 16px; }
+
+.review-stars__glyph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 1;
+  font-size: inherit;
+  color: var(--border-strong);
+}
+
+.review-stars__glyph--fill {
+  color: var(--gold-primary);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.review-stars__half {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.review-stars__half--left { left: 0; }
+.review-stars__half--right { right: 0; }
+
+.review-stars__value {
+  margin-left: 10px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* --------------------------- review form --------------------------- */
+
+.reviews__form {
+  margin-bottom: 40px;
+  padding: 24px;
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.reviews__form-title {
+  margin: 0 0 4px;
+  font-family: var(--font-heading-en);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.reviews__form-hint {
+  margin: 0 0 18px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Rating and written review sit side by side so the form stays compact. */
+.reviews__row {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.reviews__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.reviews__label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.reviews__textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-family: var(--font-body-en);
+  font-size: 15px;
+  color: var(--text-body);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.reviews__textarea {
+  resize: vertical;
+  line-height: 1.55;
+  min-height: 96px;
+}
+
+.reviews__textarea:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px var(--gold-light);
+}
+
+.reviews__submit {
+  padding: 11px 22px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: filter var(--transition), opacity var(--transition);
+}
+
+.reviews__submit:hover:not(:disabled) { filter: brightness(1.06); }
+.reviews__submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.reviews__cancel {
+  padding: 11px 18px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--text-body);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.reviews__cancel:hover { border-color: var(--border-strong); }
+
+.reviews__error {
+  margin: 0 0 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: #B4453A;
+}
+
+/* --------------------------- status lines --------------------------- */
+
+.reviews__status {
+  margin: 0 0 16px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.reviews__status--error { color: #B4453A; }
+
+/* --------------------------- review list --------------------------- */
+
+.reviews__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.review {
+  padding: 20px 22px;
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.review__name {
+  font-family: var(--font-heading-en);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+/* Content written by the site owner is signed "Author" in blue. */
+.review__name--author,
+.reply__name--author {
+  color: #2563EB;
+}
+
+[data-reader-theme='dark'] .review__name--author,
+[data-reader-theme='dark'] .reply__name--author {
+  color: #60A5FA;
+}
+
+.review__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review__rating-value {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.review__quote {
+  margin: 0 0 10px;
+  font-family: var(--font-body-en);
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-body);
+  white-space: pre-line;
+}
+
+.review__source,
+.review__date {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.review__source { margin-bottom: 4px; font-style: italic; }
+
+.review__reply-btn {
+  margin-top: 14px;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.review__reply-btn:hover { color: var(--text-heading); }
+
+/* ----------------------------- replies ----------------------------- */
+
+.replies {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reply__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.reply__name {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.reply__date {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.reply__text {
+  margin: 0;
+  font-family: var(--font-body-en);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-body);
+  white-space: pre-line;
+}
+
+.reply-form {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reply-form__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* --------------------------- show more --------------------------- */
+
+.reviews__more {
+  display: block;
+  margin: 24px auto 0;
+  padding: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-heading);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.reviews__more:hover:not(:disabled) {
+  border-color: var(--gold-primary);
+  background: var(--gold-glow);
+}
+
+.reviews__more:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ------------------ embedded in detail modals ------------------ */
+/* Inside the Poem / Story / Novel / Article modals the reviews section
+   sits in the tab panel, so it needs no page-level spacing or rule. */
+.novel-details__panel .reviews,
+.story-details__panel .reviews,
+.article-details__panel .reviews,
+.book-details__panel .reviews {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* --------------------------- responsive --------------------------- */
+
+@media (max-width: 640px) {
+  .reviews__heading { font-size: 21px; }
+  .reviews__form { padding: 18px; }
+  .reviews__row { grid-template-columns: 1fr; }
+  .review { padding: 16px; }
+  .replies { padding-left: 12px; }
+}

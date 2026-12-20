@@ -1,0 +1,448 @@
+/* =========================================================
+   Story Collection — All Stories
+   Heading, Filter Toolbar, Cards, Pagination
+   ========================================================= */
+
+.story-collection {
+  padding-block: var(--section-gap);
+  background-color: var(--bg-section);
+  border-top: 1px solid var(--border);
+  /* Keeps the heading clear of the fixed header when the hero's
+     "Read the Stories" link jumps here. */
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+.story-collection__header {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-collection__header-top {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.story-collection__title {
+  font-family: var(--font-heading-en);
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.story-collection__title-bn {
+  font-family: var(--font-heading-bn);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.story-collection__subtitle {
+  font-family: var(--font-body-en);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0;
+}
+
+.story-collection__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.story-collection__count-num {
+  font-family: var(--font-heading-en);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  line-height: 1;
+}
+
+.story-collection__count-label {
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.story-collection__result-count {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 0 0 20px;
+}
+
+/* =========================================================
+   FILTER TOOLBAR
+   ========================================================= */
+.story-toolbar {
+  margin-bottom: 22px;
+  padding: 24px 26px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.story-toolbar__heading {
+  font-family: var(--font-heading-en);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin: 0 0 16px;
+}
+
+.story-toolbar__controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.story-toolbar__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.story-toolbar__label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Select dropdowns */
+.story-toolbar__select {
+  width: 100%;
+  padding: 10px 36px 10px 12px;
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+  color: var(--text-heading);
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2382776C%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.story-toolbar__select:focus {
+  border-color: var(--gold-secondary);
+  box-shadow: 0 0 0 3px var(--gold-light);
+}
+
+/* =========================================================
+   STORY CARD GRID
+   ========================================================= */
+.story-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 34px 25px;
+  margin-bottom: 46px;
+}
+
+/* ---- Single story card (bookshelf) ---- */
+.story-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-card__cover-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.story-card__cover-wrap {
+  position: relative;
+  display: block;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow:
+    5px 5px 0 rgba(0, 0, 0, 0.13),
+    0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.story-card__cover-wrap > .story-cover {
+  border-radius: 3px 6px 6px 3px;
+}
+
+.story-card__cover-button:hover .story-card__cover-wrap {
+  transform: translateY(-6px);
+  box-shadow:
+    5px 7px 0 rgba(0, 0, 0, 0.1),
+    0 16px 30px rgba(0, 0, 0, 0.2);
+}
+
+.story-card__cover-button:hover .story-cover__image {
+  transform: scale(1.04);
+}
+
+.story-card__cover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px 6px 6px 3px;
+  background: rgba(20, 15, 10, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.story-card__cover-overlay span {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.story-card__cover-button:hover .story-card__cover-overlay {
+  opacity: 1;
+}
+
+.story-card__featured-flag {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border: 1px solid rgba(229, 196, 124, 0.4);
+  border-radius: 20px;
+  background: rgba(33, 31, 29, 0.82);
+  backdrop-filter: blur(8px);
+  color: #e5c47c;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story-card__info {
+  padding-top: 16px;
+}
+
+.story-card__genre {
+  display: block;
+  margin-bottom: 9px;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.story-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-family: var(--font-heading-en);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-heading);
+}
+
+.story-card__title-bn {
+  margin: 5px 0 0;
+  font-family: var(--font-heading-bn);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.story-card__author {
+  margin: 9px 0 0;
+  font-family: var(--font-body-en);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+.story-collection__empty {
+  text-align: center;
+  padding: 72px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+.story-collection__empty-icon {
+  font-size: 48px;
+  margin-bottom: 4px;
+}
+
+.story-collection__empty-text {
+  font-family: var(--font-heading-bn);
+  font-size: 1.125rem;
+  color: var(--text-heading);
+  margin: 0;
+}
+
+.story-collection__empty-sub {
+  font-family: var(--font-body-bn);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pagination__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-page);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pagination__btn:hover:not(:disabled) {
+  border-color: var(--gold-secondary);
+  color: var(--gold-primary);
+  background: var(--gold-light);
+}
+
+.pagination__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__page {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pagination__page:hover {
+  border-color: var(--gold-secondary);
+  color: var(--gold-primary);
+}
+
+.pagination__page.active {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pagination__ellipsis {
+  color: var(--text-muted);
+  padding: 0 4px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  height: 38px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 640px) {
+  .story-collection__grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 28px 18px;
+  }
+
+  /* Keep all four filters on a single row by shrinking their text. */
+  .story-toolbar {
+    padding: 16px 14px;
+  }
+
+  .story-toolbar__controls {
+    gap: 8px;
+  }
+
+  .story-toolbar__field {
+    gap: 4px;
+  }
+
+  .story-toolbar__label {
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .story-toolbar__select {
+    padding: 8px 22px 8px 8px;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .story-toolbar__controls {
+    gap: 6px;
+  }
+
+  .story-toolbar__label {
+    font-size: 7px;
+  }
+
+  .story-toolbar__select {
+    padding: 7px 18px 7px 6px;
+    font-size: 0.625rem;
+  }
+}

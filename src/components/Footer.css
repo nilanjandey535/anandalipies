@@ -1,0 +1,363 @@
+/* =========================================================
+   Footer Component
+   Background: #211F1D  |  Heading: #E5C47C
+   Body:       #E5DDD0  |  Links:   #C8BDAE
+   Hover:      #E5C47C  |  Border:  #403932
+   ========================================================= */
+
+/* Exact brand tokens (override global vars inside footer) */
+.footer {
+  --ft-bg:        #211F1D;
+  --ft-heading:   #E5C47C;
+  --ft-body:      #E5DDD0;
+  --ft-link:      #C8BDAE;
+  --ft-hover:     #E5C47C;
+  --ft-border:    #403932;
+
+  background: var(--ft-bg);
+  color: var(--ft-body);
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Thin gold gradient rule at top ---- */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ft-heading) 25%,
+    var(--ft-heading) 75%,
+    transparent
+  );
+  opacity: 0.45;
+}
+
+/* ---- Ghost watermark ---- */
+.footer::after {
+  content: 'আনন্দ লিপি';
+  position: absolute;
+  bottom: 56px;
+  right: -16px;
+  font-family: var(--font-heading-bn);
+  font-size: 130px;
+  font-weight: 700;
+  color: rgba(229, 196, 124, 0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================
+   Four-column grid
+   ========================================================= */
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 0.9fr 1.3fr;
+  gap: 44px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--ft-border);
+}
+
+/* =========================================================
+   Column 1 — Brand
+   ========================================================= */
+.footer__brand {}
+
+/* Logo link: feather icon + wordmark side by side */
+.footer__logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.footer__logo-mark {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* On dark footer background, 'screen' makes the white areas
+     transparent and keeps the golden tones vivid */
+  mix-blend-mode: screen;
+  display: block;
+  filter: brightness(1.1);
+}
+
+.footer__brand-name {
+  font-family: var(--font-heading-en);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ft-heading);
+  line-height: 1;
+  display: block;
+}
+
+.footer__tagline {
+  font-family: var(--font-body-en);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ft-body);
+  opacity: 0.75;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.footer__by {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ft-link);
+  opacity: 0.65;
+}
+
+/* =========================================================
+   Column headings (shared by Quick Links + Social)
+   ========================================================= */
+.footer__col-title {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ft-heading);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__col-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ft-border);
+}
+
+/* =========================================================
+   Column 2 — Quick Links
+   ========================================================= */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer__link {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--ft-link);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 220ms ease, gap 220ms ease;
+  position: relative;
+}
+
+/* Dot bullet that slides in on hover */
+.footer__link::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ft-heading);
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.footer__link:hover {
+  color: var(--ft-hover);
+  gap: 10px;
+}
+
+.footer__link:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================================================
+   Column 3 — Social Media
+   ========================================================= */
+.footer__social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__social-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ft-link);
+  text-decoration: none;
+  padding: 6px 0;
+  min-height: 44px;           /* WCAG tap target */
+  border-bottom: 1px solid transparent;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.footer__social-item:hover {
+  color: var(--ft-hover);
+  border-color: rgba(229, 196, 124, 0.15);
+}
+
+.footer__social-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ft-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.footer__social-item:hover .footer__social-icon {
+  border-color: var(--ft-heading);
+  background: rgba(229, 196, 124, 0.08);
+}
+
+.footer__social-label {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* =========================================================
+   Column 4 — Contact (phone / WhatsApp / email)
+   ========================================================= */
+.footer__contact .footer__social-label {
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   Bottom bar
+   ========================================================= */
+.footer__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0 24px;
+  flex-wrap: wrap;
+}
+
+.footer__copy {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ft-link);
+  opacity: 0.55;
+}
+
+.footer__bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__bottom-link {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--ft-link);
+  opacity: 0.5;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 220ms ease, opacity 220ms ease;
+}
+
+.footer__bottom-link:hover {
+  color: var(--ft-hover);
+  opacity: 1;
+}
+
+.footer__bottom-sep {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: var(--ft-border);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Tablet: brand spans the full width, the rest sit in three columns */
+@media (max-width: 1024px) {
+  .footer__top {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 28px;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile: fully stacked, 1 column */
+@media (max-width: 600px) {
+  .footer {
+    padding-top: 48px;
+  }
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+  }
+  .footer__brand {
+    grid-column: 1;
+  }
+
+  /* Larger social icon circles for fat-finger tapping */
+  .footer__social-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* More room between social items */
+  .footer__social-list {
+    gap: 2px;
+  }
+  .footer__social-item {
+    min-height: 48px;
+  }
+
+  /* Bottom bar: stack left */
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+
+  /* Suppress decorative watermark on small screens */
+  .footer::after {
+    display: none;
+  }
+}

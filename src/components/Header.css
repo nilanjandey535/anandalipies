@@ -1,0 +1,653 @@
+/* =========================================================
+   Header / Navigation — Full Specification
+   ========================================================= */
+
+/* ---- Root header ---- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  height: 76px;
+  transition:
+    height         250ms ease,
+    background     250ms ease,
+    box-shadow     250ms ease,
+    backdrop-filter 250ms ease;
+  will-change: height;
+}
+
+/* ---- Scrolled state: translucent + shadow + shorter ---- */
+.header.scrolled {
+  height: 68px;
+  background: var(--header-bg-scrolled);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 1px 0 rgba(232, 223, 209, 0.6),
+    0 2px 20px rgba(48, 37, 31, 0.08),
+    0 1px 4px  rgba(48, 37, 31, 0.04);
+}
+
+/* ---- Container ---- */
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 32px;
+}
+
+/* =============================================================
+   LEFT — Brand Identity
+   ============================================================= */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* Logo mark — holds the actual logo image */
+.header__logo-mark {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.header__brand:hover .header__logo-mark {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.header__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Removes the white PNG background against the ivory header */
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+/* Brand text block */
+.header__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.header__brand-name {
+  font-family: var(--font-heading-en);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header__brand-bn {
+  font-family: var(--font-heading-bn);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-primary);
+  line-height: 1;
+}
+
+.header__tagline {
+  font-family: var(--font-body-en);
+  font-size: 10.5px;
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =============================================================
+   RIGHT — Desktop Navigation
+   ============================================================= */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* Nav link */
+.header__nav-link {
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-body);
+  letter-spacing: 0.02em;
+  padding: 6px 13px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+
+/* Gold underline on hover */
+.header__nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 13px;
+  right: 13px;
+  height: 1.5px;
+  background: var(--gold-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms ease;
+  border-radius: 1px;
+}
+
+.header__nav-link:hover {
+  color: var(--text-heading);
+}
+
+.header__nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Active state — gold underline always visible */
+.header__nav-link.active {
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.header__nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Nav divider between groups */
+.header__nav-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Search button */
+.header__search-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-body);
+  transition: all var(--transition);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.header__search-btn:hover {
+  background: var(--gold-light);
+  color: var(--gold-primary);
+}
+
+/* Light / dark theme toggle — mirrors the admin toggle */
+.header__theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-left: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.header__theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.header__theme-toggle:hover {
+  border-color: var(--gold-secondary);
+  background: var(--gold-light);
+  color: var(--gold-primary);
+}
+
+/* Admin board button (home page, top-right) */
+.header__admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-secondary);
+  background: var(--gold-light);
+  color: var(--gold-primary);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.header__admin-btn svg {
+  flex-shrink: 0;
+}
+
+.header__admin-btn:hover {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(184, 135, 50, 0.26);
+}
+
+/* Compact variant shown inside the mobile controls */
+.header__admin-btn--compact {
+  margin-left: 0;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+/* =============================================================
+   MOBILE Controls (shown only on mobile)
+   ============================================================= */
+.header__mobile-controls {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.header__hamburger {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background var(--transition);
+  padding: 0;
+}
+
+.header__hamburger:hover {
+  background: var(--gold-light);
+}
+
+.header__hamburger-line {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--text-heading);
+  border-radius: 1px;
+  transition: all 280ms ease;
+  transform-origin: center;
+}
+
+/* Hamburger → X animation */
+.header__hamburger[aria-expanded="true"] .header__hamburger-line:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.header__hamburger[aria-expanded="true"] .header__hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.header__hamburger[aria-expanded="true"] .header__hamburger-line:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* =============================================================
+   MOBILE DRAWER
+   ============================================================= */
+
+/* Backdrop */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(30, 20, 15, 0);
+  pointer-events: none;
+  transition: background 320ms ease;
+}
+
+.drawer-backdrop.open {
+  background: var(--overlay-dark);
+  pointer-events: all;
+}
+
+/* Drawer panel — slides in from the right */
+.header__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 400;
+  width: min(340px, 80vw);
+  background: var(--drawer-bg);
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header__drawer.open {
+  transform: translateX(0);
+}
+
+/* Drawer header */
+.drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.drawer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawer__brand-name {
+  font-family: var(--font-heading-en);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-heading);
+}
+
+.drawer__brand-bn {
+  font-family: var(--font-heading-bn);
+  font-size: 12px;
+  color: var(--gold-primary);
+}
+
+.drawer__close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  color: var(--text-body);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.drawer__close:hover {
+  border-color: var(--gold-secondary);
+  background: var(--gold-light);
+  color: var(--gold-primary);
+}
+
+/* Drawer nav links */
+.drawer__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px;
+}
+
+.drawer__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  min-height: 48px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-body);
+  text-decoration: none;
+  transition: all var(--transition);
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+.drawer__nav-link:hover {
+  background: var(--gold-light);
+  color: var(--text-heading);
+}
+
+.drawer__nav-link.active {
+  background: var(--gold-light);
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.drawer__nav-link-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 2px 2px 0;
+  background: var(--gold-primary);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.drawer__nav-link.active .drawer__nav-link-indicator,
+.drawer__nav-link:hover .drawer__nav-link-indicator {
+  opacity: 1;
+}
+
+.drawer__nav-separator {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 16px;
+}
+
+/* Drawer footer */
+.drawer__footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.drawer__footer-tagline {
+  font-family: var(--font-body-en);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Admin entry inside the mobile drawer — mirrors the header button */
+.drawer__admin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-secondary);
+  background: var(--gold-light);
+  color: var(--gold-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.drawer__admin-btn svg {
+  flex-shrink: 0;
+}
+
+.drawer__admin-btn:hover {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #fff;
+}
+
+/* =============================================================
+   RESPONSIVE — hide/show correct elements
+   ============================================================= */
+@media (max-width: 900px) {
+  .header__nav {
+    display: none;
+  }
+  .header__mobile-controls {
+    display: flex;
+  }
+  /* Hide tagline on small screens to save space */
+  .header__tagline {
+    display: none;
+  }
+}
+
+/* Phones — shrink the header chrome so the brand, admin button, search and
+   menu always sit side by side inside the bar. The brand is the only element
+   allowed to shrink (it trims gracefully) so the controls never clip. */
+@media (max-width: 640px) {
+  .header__inner {
+    gap: 10px;
+  }
+  .header__brand {
+    gap: 8px;
+    flex-shrink: 1;
+  }
+  .header__logo-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .header__brand-name {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .header__brand-bn {
+    font-size: 10.5px;
+  }
+  .header__mobile-controls {
+    gap: 2px;
+  }
+  .header__admin-btn--compact {
+    gap: 5px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  .header__admin-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .header__search-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .header__theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+  .header__theme-toggle svg {
+    width: 15px;
+    height: 15px;
+  }
+  .header__hamburger {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Small phones — shave the chrome once more so nothing is clipped, even on
+   320px-wide screens. */
+@media (max-width: 380px) {
+  .header__inner {
+    gap: 8px;
+  }
+  .header__brand {
+    gap: 6px;
+  }
+  .header__logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .header__brand-name {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  /* Hide the Bengali subtitle to prevent wrapping on the narrowest phones */
+  .header__brand-bn {
+    display: none;
+  }
+  .header__admin-btn--compact {
+    gap: 4px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .header__admin-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+  .header__search-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .header__theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+  .header__theme-toggle svg {
+    width: 14px;
+    height: 14px;
+  }
+  .header__hamburger {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* =============================================================
+   DARK THEME — subtle shadow tweaks for the translucent header
+   (background colours come from the shared --header-* tokens)
+   ============================================================= */
+[data-reader-theme='dark'] .header.scrolled {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 20px rgba(0, 0, 0, 0.45),
+    0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+[data-reader-theme='dark'] .header__admin-btn:hover,
+[data-reader-theme='dark'] .drawer__admin-btn:hover {
+  color: #1b1712;
+}

@@ -1,0 +1,300 @@
+/* =========================================================
+   Featured Stories — Author's Picks
+   Editorial card design inspired by literary magazines.
+   ========================================================= */
+
+.featured-stories {
+  padding-block: var(--section-gap);
+  background-color: var(--bg-page);
+  /* Keeps the heading clear of the fixed header when the hero's
+     "Featured Stories" link jumps here. */
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+/* ---- Section header ---- */
+.featured-stories__header {
+  text-align: left;
+  margin-bottom: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.featured-stories__title {
+  font-family: var(--font-heading-en);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.featured-stories__title-bn {
+  font-family: var(--font-heading-bn);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.featured-stories__subtitle {
+  font-family: var(--font-body-en);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ---- List: one vertical column so all featured stories stack ---- */
+.featured-stories__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* =========================================================
+   FEATURED STORY CARD
+   ========================================================= */
+.featured-story-card {
+  position: relative;
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.featured-story-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+/* ---- Cover: cinematic 16:9 ---- */
+.featured-story-card__cover-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.featured-story-card__cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #c4a36b;
+}
+
+.featured-story-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.featured-story-card:hover .featured-story-card__image {
+  transform: scale(1.05);
+}
+
+/* ---- Body ---- */
+.featured-story-card__body {
+  padding: 22px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* Row: FEATURED STORY pill + genre */
+.featured-story-card__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.featured-story-card__pill {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  background: var(--gold-light);
+  border: 1px solid rgba(184, 135, 50, 0.22);
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+
+.featured-story-card__genre {
+  font-family: var(--font-body-bn);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Title */
+.featured-story-card__title {
+  font-family: var(--font-heading-bn);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Byline: author + reading time */
+.featured-story-card__byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.featured-story-card__author {
+  font-family: var(--font-body-en);
+}
+
+.featured-story-card__sep {
+  color: var(--border-strong);
+}
+
+.featured-story-card__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body-en);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+/* Synopsis */
+.featured-story-card__synopsis {
+  font-family: var(--font-body-bn);
+  font-size: 1rem;
+  color: var(--text-body);
+  line-height: 1.75;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Divider */
+.featured-story-card__divider {
+  height: 1px;
+  background: var(--border);
+  margin-top: 6px;
+}
+
+/* Footer: publication date + read CTA */
+.featured-story-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.featured-story-card__date {
+  font-family: var(--font-body-bn);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.featured-story-card__read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--gold-primary);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: gap var(--transition), color var(--transition);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.featured-story-card__read-btn:hover {
+  gap: 12px;
+  color: #9d7228;
+}
+
+/* Stretch the Read button across the whole card so a click anywhere opens it. */
+.featured-story-card__read-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ---- Section footer ---- */
+.featured-stories__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+/* Desktop: shrink each card to a compact horizontal row so all six
+   fit in a single, shorter column. */
+@media (min-width: 641px) {
+  .featured-story-card {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .featured-story-card__cover-btn {
+    height: 100%;
+  }
+
+  .featured-story-card__cover {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .featured-story-card__body {
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  .featured-story-card__title {
+    font-size: 1.25rem;
+  }
+
+  .featured-story-card__synopsis {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .featured-stories__grid {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .featured-story-card__title {
+    font-size: 1.3rem;
+  }
+}

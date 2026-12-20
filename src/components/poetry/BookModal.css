@@ -1,0 +1,1189 @@
+/* =========================================================
+   Book Details & Reader — modal shell, metadata and reviews
+   Mirrors NovelModal.css + NovelReader.css.
+   ========================================================= */
+
+.book-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(30, 20, 15, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.book-modal {
+  --bm-bg: #fffcf6;
+  --bm-surface: #f8f3e9;
+  --bm-text: #30251f;
+  --bm-muted: #6d6054;
+  --bm-border: #e8dfd1;
+  --bm-gold: #b88732;
+
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1040px;
+  height: min(92dvh, 920px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--bm-border);
+  border-radius: 14px;
+  outline: none;
+  background: var(--bm-bg);
+  color: var(--bm-text);
+  box-shadow: 0 28px 90px rgba(20, 12, 8, 0.3), 0 6px 24px rgba(20, 12, 8, 0.15);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.book-modal--theme-white {
+  --bm-bg: #ffffff;
+  --bm-surface: #f8f3e9;
+  --bm-text: #2a2018;
+  --bm-muted: #5a4f44;
+  --bm-border: #efe6d6;
+}
+
+.book-modal--theme-dark {
+  --bm-bg: #1b1714;
+  --bm-surface: #27211c;
+  --bm-text: #eee3d2;
+  --bm-muted: #b5a491;
+  --bm-border: #40362e;
+  --bm-gold: #d6af65;
+}
+
+.book-modal--reader {
+  max-width: 1320px;
+  height: 95dvh;
+}
+
+/* ---- Toolbar ---- */
+.book-modal__toolbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  min-height: 58px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--bm-border);
+  background: var(--bm-bg);
+}
+
+.book-modal__toolbar-left,
+.book-modal__toolbar-right {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.book-modal__toolbar-right {
+  flex-shrink: 0;
+}
+
+.book-modal__toolbar-label,
+.book-modal__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--bm-gold);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.book-modal__back {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--bm-border);
+  border-radius: 6px;
+  background: var(--bm-surface);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.book-modal__back:hover {
+  border-color: var(--bm-gold);
+  background: var(--bm-bg);
+}
+
+.book-modal__toolbar-title {
+  max-width: 300px;
+  overflow: hidden;
+  padding-left: 10px;
+  border-left: 1px solid var(--bm-border);
+  color: var(--bm-text);
+  font-family: var(--font-heading-bn);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-modal__font-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--bm-border);
+  border-radius: 6px;
+  background: var(--bm-surface);
+}
+
+.book-modal__font-controls button {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--bm-muted);
+  font-family: var(--font-heading-en);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.book-modal__font-controls button.active {
+  background: var(--bm-gold);
+  color: #fff;
+}
+
+.book-modal--theme-dark .book-modal__font-controls button.active {
+  color: #1b1714;
+}
+
+.book-modal__toolbar-button,
+.book-modal__close {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bm-border);
+  border-radius: 7px;
+  background: var(--bm-surface);
+  color: var(--bm-muted);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.book-modal__toolbar-button:hover,
+.book-modal__close:hover {
+  border-color: var(--bm-gold);
+  background: var(--bm-bg);
+  color: var(--bm-gold);
+}
+
+.book-modal__theme-dot {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--bm-border);
+  border-radius: 50%;
+}
+
+.book-modal__theme-dot.is-paper { background: #fffaf0; }
+.book-modal__theme-dot.is-white { background: #ffffff; }
+.book-modal__theme-dot.is-dark { background: #2c2520; }
+
+.book-modal__progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--bm-border);
+}
+
+.book-modal__progress span {
+  display: block;
+  height: 100%;
+  background: var(--bm-gold);
+  transition: width 0.1s linear;
+}
+
+/* ---- Shared scroll area ---- */
+.book-modal__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 40px 40px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bm-border) transparent;
+}
+
+.book-modal__scroll::-webkit-scrollbar,
+.book-reader__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-modal__scroll::-webkit-scrollbar-thumb,
+.book-reader__scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--bm-border);
+}
+
+/* =========================================================
+   DETAILS HERO
+   ========================================================= */
+.book-details__hero {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.book-details__cover-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow:
+    5px 5px 0 rgba(0, 0, 0, 0.12),
+    0 12px 28px rgba(30, 20, 15, 0.2);
+}
+
+.book-details__eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bm-gold);
+}
+
+.book-details__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 22px;
+  color: var(--bm-gold);
+}
+
+.book-details__divider span {
+  flex: 1;
+  height: 1px;
+  background: var(--bm-border);
+}
+
+.book-details__divider i {
+  font-style: normal;
+  font-size: 17px;
+}
+
+.book-modal--theme-dark .book-details__cover,
+.book-modal--theme-dark .book-details__related-cover {
+  filter: brightness(0.9);
+}
+
+.book-details__identity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.book-details__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--bm-muted);
+}
+
+.book-details__collection {
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--bm-gold) 28%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bm-gold) 10%, transparent);
+  color: var(--bm-gold);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.book-details__badges > span:not(.book-details__collection) {
+  padding: 4px 9px;
+  border: 1px solid var(--bm-border);
+  border-radius: 4px;
+  background: var(--bm-surface);
+  font-weight: 600;
+}
+
+.book-details__title {
+  margin: 0;
+  font-family: var(--font-heading-bn);
+  font-size: clamp(1.8rem, 3.8vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--bm-text);
+}
+
+.book-details__title-bn {
+  margin: 7px 0 0;
+  font-family: var(--font-heading-en);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--bm-gold);
+}
+
+.book-details__author {
+  margin: 10px 0 0;
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--bm-muted);
+}
+
+.book-details__summary {
+  max-width: 660px;
+  margin: 16px 0 0;
+  font-family: var(--font-body-bn);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  color: var(--bm-text);
+}
+
+.book-details__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 19px;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--bm-muted);
+}
+
+.book-details__facts > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.book-details__facts > span > strong {
+  font-family: var(--font-heading-en);
+  font-size: 1rem;
+  color: var(--bm-text);
+}
+
+.book-details__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bm-muted);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+}
+
+.book-details__rating strong {
+  color: var(--bm-gold);
+  font-size: 0.8125rem;
+}
+
+.book-details__stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--bm-border);
+}
+
+.book-details__stars > span {
+  display: inline-flex;
+}
+
+.book-details__stars > span.is-filled {
+  color: var(--bm-gold);
+}
+
+.book-details__not-rated {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  color: var(--bm-muted);
+}
+
+.book-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.book-details__actions .btn-primary,
+.book-details__actions .btn-outline {
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 0.75rem;
+}
+
+.book-details__actions .btn-primary:disabled {
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ---- Tabs ---- */
+.book-details__tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--bm-border);
+}
+
+.book-details__tabs button {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: 0;
+  background: none;
+  color: var(--bm-muted);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-details__tabs button::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+  background: var(--bm-gold);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+
+.book-details__tabs button.active {
+  color: var(--bm-gold);
+}
+
+.book-details__tabs button.active::after {
+  transform: scaleX(1);
+}
+
+.book-details__tabs button span {
+  display: inline-flex;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--bm-surface);
+  font-size: 0.625rem;
+}
+
+.book-details__panel {
+  min-height: 280px;
+  padding-top: 28px;
+}
+
+.book-details__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.book-details__synopsis {
+  padding: 22px;
+  border: 1px solid var(--bm-border);
+  border-radius: 10px;
+  background: var(--bm-surface);
+}
+
+.book-details__synopsis h3 {
+  margin: 0 0 13px;
+  font-family: var(--font-heading-en);
+  font-size: 1.2rem;
+  color: var(--bm-text);
+}
+
+.book-details__synopsis p {
+  margin: 0;
+  font-family: var(--font-body-bn);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  color: var(--bm-text);
+}
+
+/* ---- Reviews ---- */
+.book-details__reviews {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.book-details__review-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid var(--bm-border);
+  border-radius: 10px;
+  background: var(--bm-surface);
+}
+
+.book-details__review-summary > strong {
+  font-family: var(--font-heading-en);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--bm-gold);
+}
+
+.book-details__review-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.book-details__review-summary > div > span:last-child {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  color: var(--bm-muted);
+}
+
+.book-details__review {
+  padding: 20px;
+  border: 1px solid var(--bm-border);
+  border-radius: 10px;
+}
+
+.book-details__review + .book-details__review {
+  margin-top: 12px;
+}
+
+.book-details__review-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.book-details__review-top h4 {
+  margin: 0;
+  font-family: var(--font-heading-en);
+  font-size: 0.9rem;
+  color: var(--bm-text);
+}
+
+.book-details__review-top p {
+  margin: 2px 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  color: var(--bm-muted);
+}
+
+.book-details__review blockquote {
+  margin: 14px 0 0;
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--bm-text);
+}
+
+.book-details__no-reviews {
+  grid-column: 2;
+  padding: 34px 20px;
+  border: 1px dashed var(--bm-border);
+  border-radius: 10px;
+  color: var(--bm-muted);
+  text-align: center;
+}
+
+.book-details__no-reviews svg {
+  color: var(--bm-gold);
+}
+
+.book-details__no-reviews h4 {
+  margin: 10px 0 5px;
+  font-family: var(--font-heading-en);
+  color: var(--bm-text);
+}
+
+.book-details__no-reviews p {
+  margin: 0;
+  font-family: var(--font-body-en);
+  font-size: 0.8125rem;
+}
+
+/* ---- Related poems ---- */
+.book-details__related {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--bm-border);
+}
+
+.book-details__related > header {
+  margin-bottom: 18px;
+}
+
+.book-details__related > header h3 {
+  margin: 0;
+  font-family: var(--font-heading-en);
+  font-size: 1.5rem;
+  color: var(--bm-text);
+}
+
+.book-details__related-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.book-details__related-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bm-text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.book-details__related-card:hover {
+  transform: translateY(-3px);
+}
+
+.book-details__related-cover {
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.book-details__related-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-details__related-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-heading-bn);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--bm-text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.book-details__related-card .book-details__rating strong {
+  color: var(--bm-muted);
+}
+
+/* ---- Toast ---- */
+.book-modal__toast {
+  position: absolute;
+  z-index: 50;
+  bottom: 24px;
+  left: 50%;
+  padding: 10px 18px;
+  transform: translateX(-50%);
+  border-radius: 24px;
+  background: var(--bm-text);
+  color: var(--bm-bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* ---- Focus visibility ---- */
+.book-modal button:focus-visible,
+.book-modal a:focus-visible {
+  outline: 2px solid var(--bm-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .book-modal__toolbar-label {
+    display: none;
+  }
+
+  .book-modal__toolbar-title {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .book-details__hero {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .book-details__reviews {
+    grid-template-columns: 1fr;
+  }
+
+  .book-details__review-summary {
+    max-width: 260px;
+  }
+
+  .book-details__no-reviews {
+    grid-column: 1;
+  }
+
+  .book-details__related-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .book-details__related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .book-modal-backdrop {
+    padding: 0;
+  }
+
+  .book-modal,
+  .book-modal--reader {
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .book-modal__scroll {
+    padding: 24px 22px 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .book-modal__toolbar {
+    min-height: 54px;
+    gap: 8px;
+    padding: 9px 12px;
+  }
+
+  .book-modal__toolbar-title {
+    display: none;
+  }
+
+  .book-modal__back span {
+    display: none;
+  }
+
+  .book-modal__back {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .book-modal__font-controls button {
+    min-width: 26px;
+    height: 26px;
+    padding-inline: 4px;
+  }
+
+  .book-modal__toolbar-button,
+  .book-modal__close {
+    width: 32px;
+    height: 32px;
+  }
+
+  .book-modal__toolbar-right {
+    gap: 5px;
+  }
+
+  .book-details__hero {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .book-details__title {
+    font-size: 1.45rem;
+  }
+
+  .book-details__title-bn {
+    font-size: 0.825rem;
+  }
+
+  .book-details__author {
+    font-size: 0.75rem;
+  }
+
+  .book-details__summary {
+    margin-top: 11px;
+    font-size: 0.875rem;
+  }
+
+  .book-details__facts {
+    gap: 8px 14px;
+    margin-top: 13px;
+  }
+
+  .book-details__facts > span:nth-child(2) {
+    display: none;
+  }
+
+  .book-details__actions {
+    margin-top: 15px;
+  }
+
+  .book-details__actions .btn-outline {
+    display: none;
+  }
+
+  .book-details__tabs button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+
+  .book-details__related > header > span {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .book-modal__scroll {
+    padding: 20px 16px 30px;
+  }
+
+  .book-details__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .book-details__cover-wrap {
+    width: 142px;
+    margin: 0 auto 6px;
+  }
+
+  .book-details__badges {
+    justify-content: center;
+  }
+
+  .book-details__identity {
+    align-items: center;
+    text-align: center;
+  }
+
+  .book-details__title {
+    font-size: 1.65rem;
+  }
+
+  .book-details__facts,
+  .book-details__actions {
+    justify-content: center;
+  }
+
+  .book-details__synopsis {
+    padding: 17px;
+  }
+}
+
+/* =========================================================
+   BOOK READER — distraction-free poem reading
+   ========================================================= */
+.book-reader {
+  --br-bg: #fffdf8;
+  --br-surface: #f7f1e6;
+  --br-text: #342a23;
+  --br-muted: #786b5f;
+  --br-border: #e8dfd1;
+  --br-gold: #b88732;
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--br-bg);
+  color: var(--br-text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.book-reader--theme-white {
+  --br-bg: #ffffff;
+  --br-surface: #f8f3e9;
+  --br-text: #2a2018;
+  --br-muted: #5a4f44;
+  --br-border: #efe6d6;
+}
+
+.book-reader--theme-dark {
+  --br-bg: #1b1714;
+  --br-surface: #27211c;
+  --br-text: #eee3d2;
+  --br-muted: #b5a491;
+  --br-border: #40362e;
+  --br-gold: #d6af65;
+}
+
+/* ---- Reading canvas ---- */
+.book-reader__scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--br-border) transparent;
+}
+
+.book-reader__article {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 76px) clamp(22px, 5vw, 64px) 72px;
+}
+
+.book-reader__poem-header {
+  text-align: center;
+}
+
+.book-reader__poem-header > span {
+  display: block;
+  color: var(--br-gold);
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.book-reader__poem-header h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-heading-bn);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--br-text);
+  text-wrap: balance;
+}
+
+.book-reader__poem-header p {
+  margin: 10px 0 0;
+  font-family: var(--font-heading-en);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--br-gold);
+}
+
+.book-reader__ornament {
+  display: flex;
+  width: min(220px, 70%);
+  align-items: center;
+  gap: 14px;
+  margin: 30px auto 34px;
+  color: var(--br-gold);
+}
+
+.book-reader__ornament span {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--br-border));
+}
+
+.book-reader__ornament span:last-child {
+  background: linear-gradient(90deg, var(--br-border), transparent);
+}
+
+.book-reader__ornament b {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* ---- Poem title, lines and stanzas ---- */
+.book-reader__poem-title {
+  font-family: var(--font-heading-bn);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--br-text);
+  margin: 0 0 18px;
+}
+
+.book-reader__poem {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: var(--font-body-bn);
+  color: var(--br-text);
+  text-wrap: pretty;
+}
+
+.book-reader__poem--small {
+  font-size: 0.9375rem;
+  line-height: 2;
+}
+
+.book-reader__poem--medium {
+  font-size: 1.0625rem;
+  line-height: 2.1;
+}
+
+.book-reader__poem--large {
+  font-size: 1.1875rem;
+  line-height: 2.2;
+}
+
+.book-reader__line {
+  font-family: var(--font-body-bn);
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--br-text);
+  margin: 0;
+}
+
+.book-reader__stanza-break {
+  height: 1.5em;
+}
+
+.book-reader__poem-end {
+  margin: 42px 0 0;
+  color: var(--br-gold);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* ---- Poet's note ---- */
+.book-reader__note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 44px;
+  padding: 16px 20px;
+  border: 1px solid var(--br-border);
+  border-left: 3px solid var(--br-gold);
+  border-radius: 4px;
+  background: var(--br-surface);
+}
+
+.book-reader__note-heading {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--br-gold);
+}
+
+.book-reader__note-text {
+  margin: 0;
+  font-family: var(--font-body-bn);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+  color: var(--br-text);
+}
+
+/* ---- Tags ---- */
+.book-reader__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 26px;
+  padding-top: 4px;
+}
+
+.book-reader__tag {
+  padding: 2px 8px;
+  border: 1px solid var(--br-border);
+  border-radius: 2px;
+  background: var(--br-surface);
+  color: var(--br-muted);
+  font-family: var(--font-ui);
+  font-size: 0.65625rem;
+}
+
+.book-reader__mood-tag {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--br-gold) 20%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--br-gold) 12%, transparent);
+  color: var(--br-gold);
+  font-family: var(--font-body-bn);
+  font-size: 0.6875rem;
+}
+
+/* ---- Related poems within the reader ---- */
+.book-reader__scroll > .book-details__related {
+  width: min(calc(100% - 48px), 960px);
+  margin: 0 auto 64px;
+  padding-top: 32px;
+  border-top-color: var(--br-border);
+}
+
+.book-reader__scroll > .book-details__related > header h3 {
+  color: var(--br-text);
+}
+
+.book-reader__scroll > .book-details__related > header p,
+.book-reader__scroll > .book-details__related > header > span {
+  color: var(--br-muted);
+}
+
+@media (max-width: 600px) {
+  .book-reader__article {
+    padding: 36px 20px 76px;
+  }
+
+  .book-reader__poem-header h2 {
+    font-size: 2rem;
+  }
+
+  .book-reader__poem-header p {
+    font-size: 0.875rem;
+  }
+
+  .book-reader__ornament {
+    margin: 25px auto 29px;
+  }
+
+  .book-reader__poem--medium {
+    font-size: 1rem;
+    line-height: 2.05;
+  }
+
+  .book-reader__poem--large {
+    font-size: 1.125rem;
+    line-height: 2.15;
+  }
+
+  .book-reader__scroll > .book-details__related {
+    width: calc(100% - 32px);
+    margin-bottom: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-reader,
+  .book-reader__scroll {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

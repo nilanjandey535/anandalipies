@@ -1,0 +1,280 @@
+/* =========================================================
+   Hero Banner — Full Specification
+   ========================================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 600px;         /* Desktop: grows if the copy needs more room */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #1a110a;
+}
+
+/* ---- Background image ---- */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  /* Subtle zoom from 1.02 → 1.0 on load */
+  animation: heroZoomIn 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  will-change: transform;
+}
+
+@keyframes heroZoomIn {
+  from { transform: scale(1.02); }
+  to   { transform: scale(1.0);  }
+}
+
+/* ---- Gradient overlay ----
+   Strong dark on LEFT (for text legibility), fades to lighter on RIGHT (shows objects) */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(22, 13, 7, 0.82) 0%,
+      rgba(22, 13, 7, 0.65) 40%,
+      rgba(22, 13, 7, 0.28) 65%,
+      rgba(22, 13, 7, 0.08) 100%
+    );
+  pointer-events: none;
+}
+
+/* ---- Content block ---- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--padding-desktop);
+  padding-top: calc(var(--header-height) + 28px);
+  /* Text is left-aligned */
+  display: flex;
+  align-items: center;
+}
+
+.hero__text-block {
+  max-width: 600px;
+  text-align: left;
+}
+
+/* ---- Eyebrow label ---- */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  opacity: 0;
+  animation: heroFadeUp 0.65s ease 0.05s forwards;
+}
+
+.hero__eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold-secondary);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.hero__eyebrow-text {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-secondary);
+}
+
+/* ---- Bengali main heading: 700ms, no delay ---- */
+.hero__heading {
+  font-family: var(--font-heading-bn);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  animation: heroFadeUp 700ms ease 0ms forwards;
+}
+
+/* ---- English subtitle: 600ms, 180ms delay ---- */
+.hero__subtitle {
+  font-family: var(--font-body-en);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.65;
+  margin: 0 0 18px;
+  opacity: 0;
+  animation: heroFadeUp 600ms ease 180ms forwards;
+}
+
+/* ---- Author credit: 500ms, 320ms delay ---- */
+.hero__author {
+  font-family: var(--font-heading-en);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 36px;
+  opacity: 0;
+  animation: heroFadeUp 500ms ease 320ms forwards;
+}
+
+.hero__author em {
+  color: var(--gold-secondary);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ---- CTA Button: 500ms, 460ms delay ---- */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  background: var(--gold-primary);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--gold-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+              transform var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  animation: heroFadeUp 500ms ease 460ms forwards;
+}
+
+.hero__cta:hover {
+  background: var(--gold-secondary);
+  border-color: var(--gold-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(184, 135, 50, 0.38);
+}
+
+.hero__cta:active {
+  transform: translateY(0);
+}
+
+.hero__cta svg {
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.hero__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---- Shared fade-up keyframe ---- */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================================================
+   RESPONSIVE
+   ============================================================= */
+
+/* Tablet: 400px height */
+@media (max-width: 1024px) {
+  .hero {
+    height: 400px;
+  }
+  .hero__content {
+    padding: var(--padding-tablet);
+    padding-top: calc(var(--header-height) + 20px);
+  }
+  .hero__subtitle {
+    font-size: 15px;
+  }
+  .hero__overlay {
+    background:
+      linear-gradient(
+        to right,
+        rgba(22, 13, 7, 0.86) 0%,
+        rgba(22, 13, 7, 0.70) 45%,
+        rgba(22, 13, 7, 0.32) 70%,
+        rgba(22, 13, 7, 0.10) 100%
+      );
+  }
+}
+
+/* Mobile: 500–560px, text at bottom, stronger overlay */
+@media (max-width: 640px) {
+  .hero {
+    height: auto;
+    min-height: 520px;
+    align-items: flex-end;
+  }
+
+  .hero__bg {
+    object-position: 70% center;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      to top,
+      rgba(22, 13, 7, 0.92) 0%,
+      rgba(22, 13, 7, 0.68) 50%,
+      rgba(22, 13, 7, 0.32) 100%
+    );
+  }
+
+  .hero__content {
+    padding: var(--padding-mobile);
+    padding-top: calc(var(--header-height) + 16px);
+    padding-bottom: 40px;
+    align-items: flex-end;
+  }
+
+  .hero__text-block {
+    max-width: 100%;
+  }
+
+  /* Heading: ensure Bengali text has room — minimum 26px, comfortable ~8vw */
+  .hero__heading {
+    font-size: clamp(26px, 8vw, 30px);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .hero__subtitle {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .hero__author {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* CTA: full-width, tall enough to tap comfortably */
+  .hero__cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    font-size: 14px;
+    padding: 13px 24px;
+    box-sizing: border-box;
+  }
+}

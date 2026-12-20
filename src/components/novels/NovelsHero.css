@@ -1,0 +1,201 @@
+/* =========================================================
+   Novels Hero — warm vintage library introduction
+   ========================================================= */
+
+.novels-hero {
+  position: relative;
+  padding-top: var(--header-height);
+  overflow: hidden;
+  background: #f3e6ce;
+  border-bottom: 1px solid rgba(184, 135, 50, 0.22);
+}
+
+.novels-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(91, 62, 34, 0.14) 0.7px, transparent 0.7px);
+  background-size: 7px 7px;
+}
+
+.novels-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 52px;
+  align-items: center;
+  min-height: 292px;
+  padding-top: 38px;
+  padding-bottom: 40px;
+}
+
+.novels-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.novels-hero__eyebrow {
+  color: #9d7228;
+}
+
+.novels-hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-heading-en);
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-heading);
+}
+
+.novels-hero__title-bn {
+  font-family: var(--font-heading-bn);
+  font-size: 0.43em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: #8b6c3d;
+}
+
+.novels-hero__intro {
+  max-width: 630px;
+  line-height: 1.7;
+}
+
+.novels-hero__intro--en {
+  font-family: var(--font-body-en);
+  font-size: 1rem;
+  color: #5f5143;
+}
+
+.novels-hero__intro--bn {
+  font-family: var(--font-body-bn);
+  font-size: 0.875rem;
+  color: #7d6e5c;
+  border-left: 2px solid rgba(184, 135, 50, 0.48);
+  padding-left: 13px;
+}
+
+.novels-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 6px;
+}
+
+.novels-hero__visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(111, 78, 37, 0.2);
+  box-shadow: 0 12px 30px rgba(80, 54, 26, 0.14);
+}
+
+.novels-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.novels-hero__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(30, 20, 15, 0.72) 100%);
+}
+
+.novels-hero__caption {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #fffaf0;
+}
+
+.novels-hero__caption-number {
+  font-family: var(--font-heading-en);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: #e5c47c;
+}
+
+.novels-hero__caption-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.novels-hero__caption-copy span {
+  font-family: var(--font-body-bn);
+  font-size: 0.75rem;
+  opacity: 0.72;
+}
+
+@media (max-width: 900px) {
+  .novels-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .novels-hero__visual {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .novels-hero__inner {
+    min-height: 240px;
+    padding-top: 26px;
+    padding-bottom: 28px;
+    gap: 22px;
+  }
+
+  .novels-hero__title {
+    font-size: clamp(1.95rem, 10vw, 2.55rem);
+  }
+
+  .novels-hero__intro--en {
+    font-size: 0.95rem;
+  }
+
+  .novels-hero__intro--bn {
+    font-size: 0.825rem;
+  }
+
+  .novels-hero__actions {
+    align-items: stretch;
+  }
+
+  .novels-hero__actions .btn-primary,
+  .novels-hero__actions .btn-outline {
+    justify-content: center;
+    padding-inline: 18px;
+    font-size: 0.8125rem;
+  }
+
+  .novels-hero__visual {
+    min-height: 170px;
+  }
+
+  .novels-hero__caption {
+    left: 17px;
+    right: 17px;
+    bottom: 16px;
+  }
+}

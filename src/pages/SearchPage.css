@@ -1,0 +1,309 @@
+/* =========================================================
+   Search results page — full-page version of the quick search
+   ========================================================= */
+
+.search-page {
+  min-height: 100vh;
+  padding-block: calc(var(--header-height) + 44px) var(--section-gap);
+  background: var(--bg-page);
+}
+
+/* ---- Search bar ---- */
+.search-page__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+
+.search-page__bar-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--gold-primary);
+}
+
+.search-page__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text-heading);
+  font-family: var(--font-heading-en);
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+}
+
+.search-page__input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-body-en);
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+}
+
+/* Hide the native clear (“×”) that WebKit adds to type=search */
+.search-page__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-page__submit {
+  flex-shrink: 0;
+  padding: 10px 22px;
+  border: 1px solid var(--gold-primary);
+  border-radius: var(--radius-btn);
+  background: var(--gold-primary);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.search-page__submit:hover {
+  background: var(--gold-secondary);
+  border-color: var(--gold-secondary);
+}
+
+/* ---- Type tabs ---- */
+.search-page__tabs {
+  display: flex;
+  flex-wrap: nowrap; /* every type stays on one row on any screen */
+  gap: 4px;
+  margin-top: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-page__tab {
+  margin-bottom: -1px;
+  /* Font and padding scale down with the viewport so all five labels
+     keep fitting on one line, down to the narrowest phones. */
+  padding: 10px clamp(6px, 1.2vw, 16px);
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: clamp(0.5625rem, 3.2vw, 0.8125rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.search-page__tab:hover {
+  color: var(--text-heading);
+}
+
+.search-page__tab.is-active {
+  color: var(--text-heading);
+  border-bottom-color: var(--gold-primary);
+}
+
+/* ---- Count / status line ---- */
+.search-page__meta {
+  min-height: 22px;
+  margin-top: 22px;
+}
+
+.search-page__count {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+}
+
+.search-page__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+}
+
+.search-page__spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--gold-primary);
+  border-radius: 50%;
+  animation: search-page-spin 0.7s linear infinite;
+}
+
+@keyframes search-page-spin {
+  to { transform: rotate(360deg); }
+}
+
+.search-page__error {
+  color: #a3382d;
+  font-family: var(--font-body-en);
+  font-size: 0.875rem;
+}
+
+.search-page__hint {
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-family: var(--font-body-en);
+  font-size: 0.9375rem;
+}
+
+/* ---- Results ---- */
+.search-page__results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.search-result {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  border-color: var(--border);
+  background: var(--bg-section);
+  outline: none;
+}
+
+.search-result__cover {
+  display: block;
+  width: 96px;
+  height: 136px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-btn);
+  background: var(--bg-page);
+}
+
+.search-result__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-result__cover-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--gold-light), var(--bg-page));
+}
+
+.search-result__body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.search-result__type {
+  color: var(--gold-primary);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.search-result__title {
+  display: block;
+  color: var(--text-heading);
+  font-family: var(--font-heading-en);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.search-page__mark {
+  background: transparent;
+  color: var(--gold-primary);
+}
+
+.search-result__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.search-result__tag {
+  padding: 3px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-body);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.search-result__snippet {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-body);
+  font-family: var(--font-body-en);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.search-result__meta {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+
+/* ---- Infinite scroll: sentinel + “loading more” ---- */
+.search-page__status--more {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.search-page__sentinel {
+  height: 1px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .search-page {
+    padding-block: calc(var(--header-height) + 28px) 60px;
+  }
+
+  .search-page__submit {
+    padding: 10px 16px;
+  }
+
+  .search-result {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .search-result__cover {
+    width: 74px;
+    height: 104px;
+  }
+
+  .search-result__title {
+    font-size: 1.15rem;
+  }
+
+  /* Mobile: keep rows compact — hide the excerpt and the meta details. */
+  .search-result__snippet,
+  .search-result__meta {
+    display: none;
+  }
+}

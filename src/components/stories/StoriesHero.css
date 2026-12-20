@@ -1,0 +1,481 @@
+/* =========================================================
+   Stories Hero — Editorial intro with ambient motion
+   Pairs with StoriesHero.jsx (masked headline reveal, drawn
+   underline and a stacked-pages panel).
+   ========================================================= */
+
+.stories-hero {
+  position: relative;
+  padding-top: calc(var(--header-height) + 64px);
+  padding-bottom: 72px;
+  background-color: var(--bg-page);
+  overflow: hidden;
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+.stories-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stories-hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  filter: saturate(0.85);
+}
+
+.stories-hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      var(--bg-page) 0%,
+      rgba(248, 243, 233, 0.84) 42%,
+      rgba(248, 243, 233, 0.68) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--bg-page) 0%,
+      rgba(248, 243, 233, 0) 24%,
+      rgba(248, 243, 233, 0) 74%,
+      var(--bg-page) 100%
+    );
+}
+
+/* Soft gold light pools */
+.stories-hero__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+}
+
+.stories-hero__glow--a {
+  top: -160px;
+  right: -120px;
+  width: min(520px, 68vw);
+  height: min(520px, 68vw);
+  background: radial-gradient(circle, rgba(214, 175, 101, 0.32), transparent 70%);
+  animation: stories-glow-a 19s ease-in-out infinite alternate;
+}
+
+.stories-hero__glow--b {
+  bottom: -170px;
+  left: -140px;
+  width: min(460px, 60vw);
+  height: min(460px, 60vw);
+  background: radial-gradient(circle, rgba(184, 135, 50, 0.22), transparent 70%);
+  animation: stories-glow-b 23s ease-in-out infinite alternate;
+}
+
+@keyframes stories-glow-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-38px, 26px, 0) scale(1.12); }
+}
+
+@keyframes stories-glow-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to   { transform: translate3d(34px, -22px, 0) scale(1); }
+}
+
+/* Slow-rising dust motes */
+.stories-hero__mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-secondary);
+  opacity: 0;
+  filter: blur(0.5px);
+  animation: stories-mote 10s ease-in-out infinite;
+}
+
+.stories-hero__mote--1 { left: 8%;  top: 66%; animation-duration: 10s;   animation-delay: 0s; }
+.stories-hero__mote--2 { left: 24%; top: 34%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: 1.4s; }
+.stories-hero__mote--3 { left: 46%; top: 74%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 2.6s; }
+.stories-hero__mote--4 { left: 68%; top: 28%; animation-duration: 11s;  animation-delay: 0.8s; }
+.stories-hero__mote--5 { left: 90%; top: 58%; width: 3px; height: 3px; animation-duration: 14s; animation-delay: 3.2s; }
+
+@keyframes stories-mote {
+  0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.8); }
+  30%  { opacity: 0.6; }
+  70%  { opacity: 0.46; }
+  100% { opacity: 0; transform: translate3d(6px, -54px, 0) scale(1.15); }
+}
+
+/* Oversized ghost word behind the panel */
+.stories-hero__watermark {
+  position: absolute;
+  right: -1vw;
+  bottom: 0;
+  font-family: var(--font-heading-bn);
+  font-size: clamp(5rem, 19vw, 15rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(184, 135, 50, 0.06);
+  white-space: nowrap;
+  user-select: none;
+  animation: stories-watermark 27s ease-in-out infinite alternate;
+}
+
+@keyframes stories-watermark {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-18px, -14px, 0); }
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.stories-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 56px;
+  align-items: center;
+}
+
+/* =========================================================
+   LEFT COLUMN
+   ========================================================= */
+.stories-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stories-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--gold-primary);
+}
+
+.stories-hero__eyebrow-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  animation: stories-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes stories-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 135, 50, 0.42); }
+  55%      { box-shadow: 0 0 0 7px rgba(184, 135, 50, 0); }
+}
+
+.stories-hero__eyebrow-rule {
+  flex-shrink: 0;
+  width: clamp(30px, 8vw, 78px);
+  height: 1px;
+  background: linear-gradient(to right, var(--gold-secondary), transparent);
+  transform-origin: left center;
+  animation: stories-rule-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+@keyframes stories-rule-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+/* ---- Headline ---- */
+.stories-hero__title {
+  margin: 0;
+  font-family: var(--font-heading-en);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-heading);
+}
+
+/* Overflow clip is what turns the translate into a reveal.
+   The padding keeps descenders from being shaved. */
+.stories-hero__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.stories-hero__title-line {
+  display: block;
+  will-change: transform;
+}
+
+.stories-hero__underline {
+  display: block;
+  width: 240px;
+  max-width: 74%;
+  height: 10px;
+  margin: 2px 0 6px;
+  color: var(--gold-primary);
+  overflow: visible;
+}
+
+.stories-hero__title-bn {
+  display: block;
+  font-family: var(--font-heading-bn);
+  font-style: italic;
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+/* ---- Introductions ---- */
+.stories-hero__intro {
+  max-width: 560px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.stories-hero__intro--en {
+  font-family: var(--font-body-en);
+  font-size: 1.0625rem;
+  color: var(--text-body);
+}
+
+.stories-hero__intro--bn {
+  margin-top: -6px;
+  padding-left: 16px;
+  border-left: 2px solid var(--gold-secondary);
+  font-family: var(--font-body-bn);
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ---- Calls to action ---- */
+.stories-hero__cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stories-hero__cta-row .btn-primary {
+  box-shadow: 0 4px 16px rgba(184, 135, 50, 0.22);
+}
+
+.stories-hero__cta-row .btn-primary svg {
+  transition: transform var(--transition);
+}
+
+.stories-hero__cta-row .btn-primary:hover svg {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   RIGHT COLUMN — stacked pages panel
+   ========================================================= */
+.stories-hero__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stories-hero__stage {
+  position: relative;
+}
+
+/* Two offset sheets behind the card, like a pile of manuscript pages */
+.stories-hero__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-section);
+}
+
+.stories-hero__sheet--back {
+  transform: rotate(-3.4deg) translate(-9px, 12px);
+  opacity: 0.45;
+}
+
+.stories-hero__sheet--mid {
+  transform: rotate(2.2deg) translate(9px, 7px);
+  opacity: 0.7;
+}
+
+.stories-hero__panel-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-section);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  animation: stories-card-float 7.5s ease-in-out infinite;
+}
+
+/* Gold rule that draws itself across the top of the card */
+.stories-hero__panel-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, var(--gold-secondary), transparent);
+  transform-origin: left center;
+  animation: stories-rule-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+@keyframes stories-card-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+/* Circular medallion around the book/quill mark */
+.stories-hero__panel-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--gold-glow);
+}
+
+.stories-hero__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--gold-primary);
+}
+
+.stories-hero__panel-text {
+  margin: 0;
+  font-family: var(--font-body-en);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+/* ---- Ornament divider ---- */
+.stories-hero__ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-primary);
+}
+
+.stories-hero__ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-secondary));
+}
+
+.stories-hero__ornament-line:last-of-type {
+  background: linear-gradient(to left, transparent, var(--gold-secondary));
+}
+
+.stories-hero__ornament-text {
+  font-family: var(--font-body-bn);
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .stories-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .stories-hero__panel {
+    max-width: 420px;
+  }
+
+  .stories-hero__watermark {
+    bottom: 4%;
+    font-size: clamp(4.5rem, 16vw, 11rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .stories-hero {
+    padding-top: calc(var(--header-height) + 34px);
+    padding-bottom: 48px;
+  }
+
+  .stories-hero__inner {
+    gap: 32px;
+  }
+
+  .stories-hero__cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stories-hero__intro--bn {
+    padding-left: 12px;
+  }
+
+  .stories-hero__underline {
+    width: 180px;
+    height: 8px;
+  }
+
+  .stories-hero__panel-card {
+    padding: 22px 20px;
+  }
+
+  .stories-hero__panel-medallion {
+    width: 54px;
+    height: 54px;
+  }
+
+  .stories-hero__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .stories-hero__sheet--back {
+    transform: rotate(-2.4deg) translate(-6px, 9px);
+  }
+
+  .stories-hero__sheet--mid {
+    transform: rotate(1.6deg) translate(6px, 5px);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION — freeze every ambient loop
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .stories-hero__glow--a,
+  .stories-hero__glow--b,
+  .stories-hero__watermark,
+  .stories-hero__panel-card,
+  .stories-hero__panel-card::before,
+  .stories-hero__eyebrow-dot,
+  .stories-hero__eyebrow-rule {
+    animation: none;
+  }
+
+  .stories-hero__mote {
+    display: none;
+  }
+}

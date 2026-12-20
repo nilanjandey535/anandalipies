@@ -1,0 +1,219 @@
+/* =========================================================
+   Table of Contents — latest-release notice + cursor-paginated
+   chapter/section grid. Used on the publication page and inside
+   the library pop-ups, so every colour references a `--toc-*`
+   token that each surface can theme (falls back to the global
+   palette on the public page).
+   ========================================================= */
+
+.pub-toc {
+  width: 100%;
+}
+
+.pub-toc__state {
+  padding: 40px 0;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--toc-muted, var(--text-muted));
+  text-align: center;
+}
+
+.pub-toc__state--error {
+  color: var(--toc-gold, var(--gold-primary));
+}
+
+/* ---- Latest release row + sort toggle ---- */
+.pub-toc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pub-toc__latest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--toc-text, var(--text-heading));
+}
+
+.pub-toc__latest-label {
+  font-weight: 600;
+  color: var(--toc-gold, var(--gold-primary));
+  letter-spacing: 0.02em;
+}
+
+.pub-toc__latest-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--toc-gold, var(--gold-primary));
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.pub-toc__latest-link:hover {
+  opacity: 0.75;
+}
+
+.pub-toc__latest-time {
+  font-size: 0.82rem;
+  color: var(--toc-muted, var(--text-muted));
+}
+
+.pub-toc__sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--toc-border, var(--border));
+  border-radius: var(--radius-btn);
+  background: var(--toc-bg, var(--white));
+  color: var(--toc-muted, var(--text-muted));
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.pub-toc__sort:hover {
+  color: var(--toc-gold, var(--gold-primary));
+  border-color: var(--toc-gold, var(--gold-secondary));
+}
+
+.pub-toc__rule {
+  margin: 0 0 24px;
+  border: 0;
+  border-top: 1px solid var(--toc-border, var(--border));
+}
+
+/* ---- Volume / unit heading ---- */
+.pub-toc__volume {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-family: var(--font-heading-en);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--toc-text, var(--text-heading));
+}
+
+.pub-toc__count {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--toc-muted, var(--text-muted));
+}
+
+/* ---- Chapter / section grid ---- */
+.pub-toc__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-toc__list > li {
+  border-bottom: 1px solid var(--toc-border, var(--border));
+}
+
+.pub-toc__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.pub-toc__item:hover {
+  background: var(--toc-surface, var(--bg-section));
+}
+
+.pub-toc__num {
+  flex: none;
+  min-width: 1.6em;
+  padding-top: 1px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--toc-muted, var(--text-muted));
+  text-align: right;
+}
+
+.pub-toc__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pub-toc__title {
+  font-family: var(--font-body-bn);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--toc-text, var(--text-heading));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pub-toc__time {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--toc-muted, var(--text-muted));
+}
+
+.pub-toc__more {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 1px solid var(--toc-border, var(--border));
+  border-radius: var(--radius-card);
+  background: var(--toc-surface, var(--bg-section));
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--toc-text, var(--text-heading));
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.pub-toc__more:hover:not(:disabled) {
+  border-color: var(--toc-gold, var(--gold-secondary));
+  color: var(--toc-gold, var(--gold-primary));
+}
+
+.pub-toc__more:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Single unit (poem / story) — the work itself stands in for the list. */
+.pub-toc--single .pub-toc__item {
+  padding-left: 0;
+}
+
+@media (max-width: 820px) {
+  .pub-toc__list {
+    grid-template-columns: 1fr;
+  }
+}
